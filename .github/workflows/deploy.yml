@@ -14,7 +14,7 @@ jobs:
         with:
           host: ${{ secrets.HOST }}
           username: root
-          password: ${{ secrets.ROOT_PASSWORD }}
+          key: ${{ secrets.SSH_KEY }}
           port: 22
           script: cd ${{ vars.PROD_PATH }}
             && su ${{ secrets.USER_NAME }}
@@ -31,7 +31,7 @@ jobs:
         with:
           host: ${{ secrets.HOST }}
           username: ${{ secrets.USER_NAME }}
-          password: ${{ secrets.USER_PASSWORD }}
+          key: ${{ secrets.SSH_KEY }}
           port: 22
           script: cd ${{ vars.PROD_PATH }}
             && php -v
